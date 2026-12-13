@@ -1,39 +1,9 @@
-/*
-  Eingabe-Bereich (REAL_INPUT)
-  Hinweis:
-  Wir notieren nichts.
-  Wir verfolgen nichts.
-  Wir speichern nichts.
-  Wir freuen uns anonym,
-  wenn jemand seine tmp.txt teilt.
-*/
+// ===== DA REIN - BEISPIEL - SO BENUTZT MAN ES =====
+REAL_INPUT.name = "git.ter"
+REAL_INPUT.code = "go"
+REAL_INPUT.funktion = "go(h) = 0 Grad"
+REAL_INPUT.pruefen() // wenn MISS →
 
-REAL_INPUT = {
-
-  // optionaler Name
-  name: "",
-
-  // vier Zahlen
-  jahr: 0000,
-  ram: 0000,
-  gpu: 0000,
-  cpu: 0000,
-  rom: 0000,
-
-  // 16-Farben-Palette
-  farbe16: [
-    "000000","FFFFFF","FF0000","00FF00",
-    "0000FF","FFFF00","FF00FF","00FFFF",
-    "808080","800000","008000","000080",
-    "808000","800080","008080","C0C0C0"
-  ],
-
-  // Rastergrößen
-  raster: {
-    small:  "230x240",
-    medium: "320x240"
-  },
-
-  // tmp-Wert, wenn jemand klickt statt schreibt
-  tmp16: null
-}
+REAL_INPUT.aendern("name", "git.ter-neu")
+REAL_INPUT.aendern("code", "go-neu")
+REAL_INPUT.aendern("funktion", "go-neu = 0 Grad")
