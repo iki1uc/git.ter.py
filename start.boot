@@ -1,37 +1,13 @@
-BOOT.VERSION = 1.0
-BOOT.TYPE = minimal‑loader
-BOOT.ARCH = x86‑real‑mode
-BOOT.SIZE = 512b
-BOOT.ENTRY = 0x7C00
-INIT.CPU = real‑mode
-INIT.MEM = detect(0x413)
-INIT.STACK = set(0x9000)
-INIT.DISK = BIOS.INT13.enable
-INIT.VIDEO = BIOS.INT10.textmode(03h)
-DOOR.MODE = single‑entry
-DOOR.ACTION = load(OS.KERNEL)
-DOOR.FAIL = halt("NO KERNEL")
-DOO.READ.SECTOR = BIOS.INT13.read
-DOO.READ.OFFSET = 0x0000
-DOO.KERNEL.LBA = 1
-DOO.KERNEL.SIZE = 32KB
-RESPO.LOG = text("BOOT START")
-RESPO.ERROR = text("BOOT FAIL")
-RESPO.OK = text("BOOT OK")
-OS.KERNEL = /boot/kernel.bin
-OS.ENTRY = 0x1000
-OS.MAP = flat
-OS.HANDOFF = jump(OS.ENTRY)
-243.TIMER = BIOS.INT1A
-243.STAMP = record
-243.SYNC = arg.sync
-SCORE.TRACE = enable
-SCORE.WRITE = /boot/trace.log
-SCORE.MODE = sequential
-WETTE.CHECKSUM = CRC16
-WETTE.KERNEL = verify(OS.KERNEL)
-WETTE.FAIL = halt("CRC ERROR")
-SLIDE.RELOCATE = kernel.to(0x1000)
-SLIDE.MODE = linear
-AXIOM.ACTION = jump(OS.ENTRY)
-AXIOM.STATE = BOOT.COMPLETE
+BOOT.VERSION 1.0          → (0,0,2) NEU oben
+BOOT.TYPE minimal-loader  → (1,0,2) NEU
+BOOT.ENTRY 0x7C00         → (0,0,0) ALT unten — Bezug, HOME
+INIT.CPU real-mode        → (1,0,0) ALT
+INIT.STACK 0x9000         → (3,0,0) ALT
+DOOR.MODE single-entry    → (0,1,1) PALAIS Mitte
+DOO.READ.SECTOR INT13     → (3,1,1) PALAIS
+RESPO.LOG BOOT START      → (0,2,1) PALAIS
+OS.KERNEL /boot/kernel.bin → (0,3,2) NEU oben
+OS.ENTRY 0x1000           → (1,3,2) NEU
+WETTE.CHECKSUM CRC16      → (3,4,2) NEU
+SLIDE.RELOCATE to 0x1000  → (6,4,2) NEU
+AXIOM.STATE BOOT.COMPLETE → (1,5,2) NEU — HALT = ZIEL
