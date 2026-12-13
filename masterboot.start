@@ -3,6 +3,14 @@ masterboot.start = function() {
   let geo = this.load("BOOT.geo")
   this.apply(geo)
 
+  loch = {
+    bezug: "BOOT.geo",
+    pos: [0,0,0], dir: "N", val: 0, mov: "none",
+    radius: 1, masse: 1.00
+  }
+  loch.rein("BOOT.geo")
+  loch.raus("BOOT.geo")
+
   let danger = OS.sysview.danger(OS.hardware)
   console.log("Gefahrstufe:", danger)
 }
