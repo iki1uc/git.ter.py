@@ -1,47 +1,40 @@
 <!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8">
-<title>ALL · ID · Master-Sortierer</title>
-
-<style>
-body { background:#000; color:#0f0; font-family:monospace; text-align:center; padding:40px; }
-
-#cube {
-    width:360px;
-    height:360px;
-    margin:auto;
-    position:relative;
-}
-
-.cell {
-    width:30px;
-    height:30px;
-    background:#0f0;
-    border:1px solid #333;
-    position:absolute;
-}
-</style>
-</head>
-
+<html><head><meta charset="UTF-8"><title>ori.html - ALT NEU NEU ALT - ALL ID Master-Sortierer</title>
+<style>body{background:#000;color:#0f0;font-family:monospace;text-align:center;padding:20px}
+#cube{width:360px;height:360px;margin:auto;position:relative}
+.cell{width:30px;height:30px;background:#0f0;border:1px solid #333;position:absolute;cursor:pointer}
+.cell.on{background:#ffd700}.wrap{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}.box{border:1px solid #333;padding:10px;border-radius:8px}.box small{color:#888}h1{font-size:18px}button{background:#00141c;color:#0f0;border:1px solid #0f0;padding:8px 12px;border-radius:6px;cursor:pointer;font-family:inherit;margin:2px}</style></head>
 <body>
-
-<h1>ALL · ID · Master-Sortierer</h1>
-<div id="cube"></div>
-
+<h1>ori.html - ALL &middot; ID &middot; Master-Sortierer - ALT NEU NEU ALT</h1>
+<p><small>ALT = Zeuge, bleibt. NEU = dazu, 1 Klick = 1 Schritt. HALT = ZIEL.</small></p>
+<div class="wrap">
+<div class="box"><b>1 - ALT - Zeuge</b><br><small>Ur-Original, nicht anfassen</small><div id="cube-alt"></div></div>
+<div class="box"><b>2 - NEU - Loch</b><br><small>klick = loch.rein / loch.raus</small><div id="cube-neu1"></div></div>
+<div class="box"><b>3 - NEU - Ereignis</b><br><small>klick = fliessen whirlwind donner blitz ereignis</small><div id="cube-neu2"></div></div>
+<div class="box"><b>4 - ALT - Zeuge</b><br><small>wieder ALT, steht wieder</small><div id="cube-alt2"></div></div>
+</div>
+<p><button onclick="lochRein()">loch.rein(BOOT.geo)</button><button onclick="lochRaus()">loch.raus(BOOT.geo)</button><button onclick="ereignis()">EREIGNIS.aufwachen(BOOT.geo)</button><button onclick="halt()">HALT</button></p>
+<div id="log" style="color:#ffd700">Bereit - ALT NEU NEU ALT - Bezug BOOT.geo - 0,0,0 - N - 0 - none - 0 Grad = h = HOME</div>
 <script>
-const cube = document.getElementById("cube");
-
-for(let r=0; r<9; r++){
-    for(let c=0; c<9; c++){
-        const cell = document.createElement("div");
-        cell.className = "cell";
-        cell.style.left = (c*40)+"px";
-        cell.style.top  = (r*40)+"px";
-        cube.appendChild(cell);
-    }
+// ALT - Zeuge - dein Original 1:1, nur als Funktion
+function bau(id, fn){
+  let cube=document.getElementById(id);
+  for(let r=0;r<9;r++)for(let c=0;c<9;c++){
+    let cell=document.createElement("div"); cell.className="cell";
+    cell.style.left=(c*40)+"px"; cell.style.top=(r*40)+"px";
+    cell.onclick=()=>{ cell.classList.toggle("on"); if(fn) fn(r,c,cell); };
+    cube.appendChild(cell);
+  }
 }
-</script>
-
-</body>
-</html>
+bau("cube-alt", null); // ALT - nur Zeuge, klick macht nur Gold, nichts kaputt
+bau("cube-alt2", null); // ALT wieder - Zeuge
+// NEU 1 - Loch
+let loch={bezog:"BOOT.geo",pos:[0,0,0],dir:"N",val:0,mov:"none",radius:1,masse:1.00};
+function lochRein(){document.getElementById("log").textContent="loch.rein(BOOT.geo) - rein, geordnet, Zeuge, nichts verloren";}
+function lochRaus(){document.getElementById("log").textContent="loch.raus(BOOT.geo) - nur Zeuge raus, Masse bleibt Zeuge, nichts geklaut";}
+bau("cube-neu1", (r,c)=>{document.getElementById("log").textContent="NEU LOCH: Zelle "+r+","+c+" - loch.rein -> loch.raus - 1 Klick = 1 Schritt";});
+// NEU 2 - Ereignis
+function ereignis(){document.getElementById("log").textContent="EREIGNIS.aufwachen(BOOT.geo) - fliessen -> whirlwind -> donnern -> blitzen -> ereignis - nicht BUUH, Naturgewalt";}
+bau("cube-neu2", (r,c)=>{document.getElementById("log").textContent="NEU EREIGNIS: Zelle "+r+","+c+" - fliessen whirlwind donner blitz ereignis - Physik: v=Weg/Zeit, F=m*a";});
+function halt(){document.getElementById("log").textContent="HALT = ZIEL - ALT steht als Zeuge, NEU steht dazu.";}
+</script></body></html>
