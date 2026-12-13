@@ -1,0 +1,61 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>git.ter)( - EINPFLEGEN - D:\EN\work\mikado\git.ter)(</title>
+<style>body{background:#02060a;color:#edf7ff;font-family:monospace;margin:0;padding:16px}h1{color:#ffd34d}h2{color:#00e5ff}.card{background:#071019;border:1px solid #24394c;border-radius:10px;padding:14px;margin:12px 0}button{border:1px solid #00e5ff;background:#00141c;color:#00e5ff;border-radius:6px;padding:9px 12px;font-weight:700;cursor:pointer}.gold{border-color:#ffd34d;color:#ffd34d;background:#1a1400}pre{background:#000;padding:12px;border-radius:8px;overflow:auto;font-size:12px}code{color:#00e5ff}.ok{color:#59ff9f}.warn{color:#ff6b4a}label{display:block;margin:8px 0}</style></head>
+<body><h1>git.ter)( — EINPFLEGEN</h1><p><b>Ziel:</b> D:\EN\work\mikado\git.ter)( — schon da, lacht, bleibt stehen.<br><b>Regel:</b> Nichts überschreiben. Nur dazu legen. ALT = Zeuge.</p>
+<div class="card"><h2>0 — So liegt es jetzt (nicht anfassen)</h2><pre>D:\EN\work\mikado\git.ter)(
+  BOOT.geo          - schon da
+  OS.loader / OS.sysview / boot.js / index.html / masterboot.js ...
+  tmp.boot          - NUR ZEUGE, nie ausführen, nie löschen</pre></div>
+<div class="card"><h2>1 — Die 4 Neuen — wohin?</h2><pre>D:\EN\work\mikado\git.ter)(
+  src\               - NEU, nur dazu
+    App.tsx         - aus Upload, 1:1, NICHT umbauen
+    index.css       - aus Upload, 1:1
+  zeuge\
+    q.y.c.html      - Meta-Hülle, NUR ZEUGE, nie ausführen
+    vfs-manifest.json - Liste, was wo liegt
+  go.py             - NEU, Low-Lvl, läuft
+  boot.py           - NEU, BOOT.geo als Code, läuft
+  EINPFLEGEN.html   - diese Datei, Checkliste</pre>
+<p><b>Warum so?</b> App.tsx ist React/TS, die läuft nicht in git.ter.py. Sie bleibt als Zeuge + Rechner. Was läuft, ist nur go.py + boot.py. So geht nichts kaputt.</p></div>
+<div class="card"><h2>2 — BOOT.geo neu + rein (boot.py)</h2><pre># boot.py - BOOT.geo als Code, neu, rein
+geo = {"zone":"BOOT","pos":[0,0,0],"dir":"N","val":0,"mov":"none"}
+ZONEN = ["N","O","S","W","C"]  # Norden Osten Süden Westen Zentrum
+def move(z):
+    if z not in ZONEN: return "q d f warten"
+    geo["dir"] = z
+    geo["mov"] = "move("+z+")"
+    return geo
+# masterboot übernimmt: geo.zone, geo.pos, geo.dir, geo.mov, geo.val
+# Regeln: jede Bewegung legal. Jede Zone neutral. Keine Drift. Keine Fremdlogik. Nur OS-Werte.</pre></div>
+<div class="card"><h2>3 — go.py — Low-Lvl, 1 Klick = 1 Schritt</h2><pre># go.py
+def go(z):
+    ANG = {"h":0,"b":60,"t":120,"q":180,"d":240,"f":300}
+    if z not in ANG: return "q d f warten"
+    return f"go({z}) = {ANG[z]} Grad - 1 Klick = 1 Schritt"
+# go.bat daneben:
+# @echo off
+# python go.py
+# echo HALT = ZIEL
+# pause</pre>
+<button onclick="go('h')">go(h)</button> <button onclick="go('b')">go(b)</button> <button onclick="go('t')">go(t)</button> <button class="gold" onclick="halt()">HALT</button>
+<div id="log" style="margin-top:10px;color:#9fb7c8">Bereit.</div></div>
+<div class="card"><h2>4 — Einpflegen, Schritt für Schritt — abhaken</h2>
+<label><input type="checkbox" onchange="check()"> 1. Kopie: ganzen Ordner git.ter)( kopieren → git.ter)(_ZEUG_2026-12-13</label>
+<label><input type="checkbox" onchange="check()"> 2. Ordner src\ + zeuge\ neu anlegen, nichts Altes verschieben</label>
+<label><input type="checkbox" onchange="check()"> 3. App.tsx + index.css → src\ legen, 1:1</label>
+<label><input type="checkbox" onchange="check()"> 4. q.y.c.html + vfs-manifest.json → zeuge\ legen</label>
+<label><input type="checkbox" onchange="check()"> 5. go.py + boot.py neu daneben legen (Code aus Schritt 2+3)</label>
+<label><input type="checkbox" onchange="check()"> 6. BOOT.geo im Ordner lassen, boot.py ist nur die Code-Form davon</label>
+<label><input type="checkbox" onchange="check()"> 7. tmp.boot NICHT anfassen, NICHT ausführen, NICHT löschen</label>
+<label><input type="checkbox" onchange="check()"> 8. Test: python go.py → muss go(h)=0° sagen, dann HALT</label>
+<div id="stand">Stand: 0 / 8</div><div id="done"></div></div>
+<div class="card"><h2>5 — Was aus App.tsx übernommen wird — nur Werte, kein Umbau</h2><pre>SOLL = 144 * 1727   # aus App.tsx, Zeuge-Wert
+FP = √2 - 1         # Fixpunkt, aus App.tsx
+EICH = 0.777        # Eichschwelle, bleibt 0.777, wird nicht zu FP
+# In git.ter.py heißt das: EICH prüfen, FP nicht erzwingen. HALT = ZIEL.</pre>
+<p><b>Portionen bleiben:</b> BOOT.geo 9% / cocoon 9% / iki1uc 8% / main 8% / tech.net 8% / wan 8% / Rest verteilt, tmp.boot 0%, Bild 0%, Summe 100. App.tsx + index.css + q.y.c.html + vfs-manifest.json kommen als <b>Zeuge dazu, ohne % zu klauen</b> — sonst bricht die 100.</p></div>
+<script>
+function go(z){var A={h:0,b:60,t:120,q:180,d:240,f:300};document.getElementById('log').textContent='go('+z+') = '+A[z]+'° - 1 Klick = 1 Schritt.';}
+function halt(){document.getElementById('log').textContent='HALT = ZIEL. EingePflegt, Stand steht.';}
+function check(){let c=document.querySelectorAll('input[type=checkbox]:checked').length;document.getElementById('stand').textContent='Stand: '+c+' / 8';document.getElementById('done').innerHTML=c===8?'<b class="ok">FERTIG - HALT = ZIEL. git.ter)( läuft, ALT steht als Zeuge.</b>':'';}
+</script></body></html>
