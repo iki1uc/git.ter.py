@@ -3,8 +3,6 @@ Bezug-Punkt = pos [0,0,0], dir N, val 0, mov none
 Bezug = 0° = h = HOME
 Alles misst sich am Bezug. Ohne Bezug kein Maß.
 
-LICENSE
-
 NC · iki1uc · Eye Brain Open
 Copyright (c) 2026 iki1uc — Alle Rechte vorbehalten.
 
@@ -18,6 +16,6 @@ oder erweitern.
 Externe Nutzung nur mit expliziter Business-Lizenz.
 
 Eye Brain Open · SAM führt · DEEP macht · PC befiehlt · PQ erinnert
-Discord: wie immer · offen
+Discord: wieimmer server & partner · offen
 Team: open
 HALT = ZIEL · SEEK liest, ordnet, hängt an · Löscht nie
