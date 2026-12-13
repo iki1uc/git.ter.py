@@ -1,556 +1,83 @@
 <!DOCTYPE html>
-<html lang="de">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>⚡ CEASAR · 6D NC INDUSTRY · PIPELINE-UNIVERSUM</title>
-
+<html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CEASAR + CLAUDE - ALLES BESETZT</title>
 <style>
-:root {
-    --bg: #0a0a12;
-    --fg: #0ff;
-    --gold: #ffd700;
-    --step1: #f44;
-    --step2: #ff4;
-    --step3: #4f4;
-    --step4: #4ff;
-    --step5: #44f;
-    --step6: #f4f;
-    --p0: #ff6b6b;
-    --p1: #6bff6b;
-    --p2: #6b6bff;
-    --p4: #ffd93d;
-    --pe: #ff44ff;
-    --pipe: #00ccff;
-    --respo: #ffd93d;
-    --mind: #ff66ff;
-}
-* { margin:0; padding:0; box-sizing:border-box; }
-body {
-    background: var(--bg);
-    color: var(--fg);
-    font-family: 'Consolas', monospace;
-    min-height: 100vh;
-    padding: 10px;
-}
-.container {
-    max-width: 1400px;
-    margin: 0 auto;
-    background: rgba(10,10,20,0.7);
-    border: 1px solid rgba(255,170,0,0.05);
-    border-radius: 16px;
-    padding: 16px;
-    backdrop-filter: blur(10px);
-}
-.header {
-    text-align: center;
-    border-bottom: 1px solid rgba(255,170,0,0.05);
-    padding-bottom: 10px;
-    margin-bottom: 12px;
-}
-.header h1 {
-    font-size: 28px;
-    background: linear-gradient(90deg, #ffaa00, #ff66ff, #00ccff, #00ff88);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    letter-spacing: 4px;
-}
-.header .sub {
-    color: #445555;
-    font-size: 11px;
-    letter-spacing: 2px;
-}
-.header .sub span { color: var(--gold); }
-
-.grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 10px;
-}
-@media (max-width: 1100px) { .grid { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
-
-.panel {
-    background: rgba(10,10,20,0.4);
-    border: 1px solid rgba(255,255,255,0.02);
-    border-radius: 12px;
-    padding: 12px;
-}
-.panel h2 {
-    color: var(--gold);
-    font-size: 13px;
-    border-bottom: 1px solid rgba(255,255,255,0.02);
-    padding-bottom: 6px;
-    margin-bottom: 8px;
-}
-.panel button {
-    background: rgba(20,35,35,0.2);
-    color: #668888;
-    border: 1px solid rgba(255,255,255,0.02);
-    padding: 4px 12px;
-    border-radius: 16px;
-    cursor: pointer;
-    font-family: inherit;
-    font-size: 9px;
-    transition: all 0.3s;
-    margin: 2px;
-}
-.panel button:hover { background: rgba(40,80,70,0.08); color: #aaeedd; }
-.panel button.gold { color: var(--gold); border-color: rgba(255,170,0,0.05); }
-.panel button.red { color: #ff4444; border-color: rgba(255,68,68,0.05); }
-.panel button.green { color: var(--fg); border-color: rgba(0,255,136,0.05); }
-.panel button.p0 { color: var(--p0); border-color: rgba(255,107,107,0.05); }
-.panel button.p1 { color: var(--p1); border-color: rgba(107,255,107,0.05); }
-.panel button.p2 { color: var(--p2); border-color: rgba(107,107,255,0.05); }
-.panel button.p4 { color: var(--p4); border-color: rgba(255,217,61,0.05); }
-.panel button.pe { color: var(--pe); border-color: rgba(255,68,255,0.05); }
-.panel button.pipe { color: var(--pipe); border-color: rgba(0,204,255,0.05); }
-.panel button.respo { color: var(--respo); border-color: rgba(255,217,61,0.05); }
-.panel button.mind { color: var(--mind); border-color: rgba(255,102,255,0.05); }
-.panel button.boot { color: var(--step1); border-color: rgba(255,68,68,0.05); }
-.panel button.adv { color: var(--step3); border-color: rgba(68,255,68,0.05); }
-
-#output {
-    background: rgba(0,0,0,0.3);
-    border-radius: 8px;
-    padding: 10px;
-    min-height: 60px;
-    font-size: 10px;
-    line-height: 1.4;
-    border: 1px solid rgba(255,255,255,0.02);
-    margin-top: 8px;
-    white-space: pre-wrap;
-    color: #88ddbb;
-    font-family: monospace;
-    max-height: 120px;
-    overflow-y: auto;
-}
-
-.status {
-    display: flex;
-    justify-content: space-between;
-    padding: 4px 10px;
-    margin-top: 10px;
-    background: rgba(0,0,0,0.2);
-    border-radius: 6px;
-    font-size: 9px;
-    color: #445555;
-    border: 1px solid rgba(255,255,255,0.01);
-    flex-wrap: wrap;
-}
-.status span { color: #88ddbb; }
-
-.footer {
-    text-align: center;
-    margin-top: 12px;
-    padding: 10px;
-    color: #222;
-    font-size: 8px;
-    letter-spacing: 2px;
-    border-top: 1px solid rgba(255,255,255,0.01);
-}
-.footer span { color: var(--gold); }
-
-.metric-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
-    gap: 4px;
-    margin-top: 6px;
-}
-.metric {
-    background: #0e0e1a;
-    border-radius: 4px;
-    padding: 4px;
-    text-align: center;
-    border: 1px solid #1a1a2a;
-}
-.metric .label { color: #666; font-size: 6px; text-transform: uppercase; }
-.metric .value { font-size: 11px; font-weight: bold; }
-.metric.p0 .value { color: var(--p0); }
-.metric.p1 .value { color: var(--p1); }
-.metric.p2 .value { color: var(--p2); }
-.metric.p4 .value { color: var(--p4); }
-
-.pipe-status {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
-    gap: 4px;
-    font-size: 8px;
-    margin-top: 4px;
-}
-.pipe-step {
-    background: #0e0e1a;
-    border: 1px solid #1a1a2a;
-    border-radius: 4px;
-    padding: 4px;
-    text-align: center;
-}
-.pipe-step .level { color: var(--gold); font-weight: bold; }
-.pipe-step .label { color: #666; font-size: 6px; }
-.pipe-step.active { border-color: var(--pipe); background: rgba(0,204,255,0.05); }
-
-.ceasar-status {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 4px;
-    font-size: 8px;
-    margin-top: 4px;
-}
-.ceasar-item {
-    background: #0e0e1a;
-    border: 1px solid #1a1a2a;
-    border-radius: 4px;
-    padding: 4px;
-    text-align: center;
-}
-.ceasar-item .name { color: var(--gold); font-weight: bold; }
-.ceasar-item .status { color: #666; font-size: 6px; }
-.ceasar-item.active { border-color: var(--step3); background: rgba(68,255,68,0.05); }
-</style>
-</head>
-<body>
-
-<div class="container">
-
-<div class="header">
-    <h1>⚡ CEASAR · 6D NC INDUSTRY · PIPELINE-UNIVERSUM</h1>
-    <div class="sub">CEASAR · OURL · MXU · 9 BEWEGUNGEN · PIPELINE1–9 · FIELD · NC9×9 · Axiom-0 · <span>3→9→27→81</span></div>
-</div>
-
+*{box-sizing:border-box} body{background:#0a0a12;color:#0ff;font-family:Consolas,monospace;margin:0;padding:12px}
+h1{text-align:center;background:linear-gradient(90deg,#ffaa00,#ff66ff,#00ccff,#00ff88);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:3px}
+.sub{text-align:center;color:#888;font-size:11px}.sub b{color:#ffd700}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;max-width:1400px;margin:12px auto}
+@media(max-width:1000px){.grid{grid-template-columns:1fr 1fr}} @media(max-width:650px){.grid{grid-template-columns:1fr}}
+.panel{background:#10101c;border:1px solid #222;border-radius:12px;padding:12px}
+.panel h2{color:#ffd700;font-size:13px;border-bottom:1px solid #222;padding-bottom:6px}
+button{background:#142323;color:#9bb;border:1px solid #222;padding:5px 10px;border-radius:16px;cursor:pointer;font-family:inherit;font-size:10px;margin:2px}
+button:hover{color:#aee} button.gold{color:#ffd700} button.red{color:#f44} button.green{color:#4f4}
+#out{background:#000;border-radius:8px;padding:10px;min-height:70px;font-size:11px;line-height:1.5;color:#8db;white-space:pre-wrap;margin-top:8px;max-height:220px;overflow:auto}
+.status{display:flex;justify-content:space-between;font-size:10px;color:#666;margin-top:8px;flex-wrap:wrap}.status span{color:#8db}
+.metric{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:4px;margin-top:6px}.m{background:#0e0e1a;border:1px solid #1a1a2a;border-radius:4px;padding:4px;text-align:center}.m div:first-child{color:#666;font-size:8px}.m div:last-child{font-weight:bold}
+.foot{text-align:center;color:#333;font-size:9px;margin-top:10px}.foot b{color:#ffd700}
+.big{grid-column:1/-1;background:#141422;border:1px solid #ffd70055}
+.kammer{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}.k{background:#0e0e1a;border:1px solid #333;border-radius:6px;padding:8px;text-align:center;font-size:10px}.k b{color:#ffd700;display:block}.k small{color:#888}
+.wuerfel{display:grid;grid-template-columns:repeat(9,1fr);gap:3px;margin-top:8px}.w{background:#0e0e1a;border:1px solid #222;padding:6px;text-align:center;font-size:9px;cursor:pointer}.w.on{background:#00ccff33;border-color:#00ccff;color:#fff}
+</style></head><body>
+<h1>CEASAR + CLAUDE - ALLES BESETZT</h1>
+<div class="sub">CEASAR ist der RAUM &nbsp;·&nbsp; CLAUDE ist der INHALT &nbsp;·&nbsp; <b>Bezug = BOOT.geo - 0,0,0 - N - 0 - none - 0&deg; = h = HOME</b> &nbsp;·&nbsp; boot.py machen wir am Ende neu</div>
 <div class="grid">
-
-    <!-- ===== PANEL 1: CEASAR BOOT ===== -->
-    <div class="panel">
-        <h2>⚡ CEASAR · 6D NC INDUSTRY BOOT</h2>
-        <button class="boot" onclick="ceasarBoot('DOOR')">🚪 DOOR</button>
-        <button class="boot" onclick="ceasarBoot('DOO')">🔑 DOO</button>
-        <button class="respo" onclick="ceasarBoot('RESPO')">◈ RESPO</button>
-        <button class="adv" onclick="ceasarBoot('OS')">○ OS</button>
-        <button class="pipe" onclick="ceasarBoot('NC.engine')">🧠 NC.engine</button>
-        <button class="p0" onclick="ceasarBoot('243')">🌀 243</button>
-        <button class="p1" onclick="ceasarBoot('SCORE')">📊 SCORE</button>
-        <button class="p2" onclick="ceasarBoot('WETTE')">🎲 WETTE</button>
-        <button class="p4" onclick="ceasarBoot('SLIDE')">🌊 SLIDE</button>
-        <button class="gold" onclick="ceasarBoot('AXIOM')">⚡ AXIOM</button>
-        <button class="primary" onclick="ceasarBootAll()">▶ CEASAR BOOT ALL</button>
-        <button class="danger" onclick="ceasarReset()">⟲ RESET</button>
-
-        <div class="ceasar-status" id="ceasar-status">
-            <div class="ceasar-item active"><div class="name">CEASAR</div><div class="status">● bereit</div></div>
-            <div class="ceasar-item"><div class="name">OS</div><div class="status">⏳</div></div>
-            <div class="ceasar-item"><div class="name">NC</div><div class="status">⏳</div></div>
-        </div>
-
-        <div id="output">⚡ CEASAR bereit · 6D NC Industry</div>
-    </div>
-
-    <!-- ===== PANEL 2: PIPELINE9 + 9 BEWEGUNGEN ===== -->
-    <div class="panel">
-        <h2>🔧 PIPELINE9 · 3 → 9 → 27 → 81</h2>
-        <button class="p0" onclick="pipeStep('P0')">P0 wake</button>
-        <button class="p1" onclick="pipeStep('P1')">P1 melt</button>
-        <button class="p2" onclick="pipeStep('P2')">P2 merge</button>
-        <button class="p4" onclick="pipeStep('P4')">P4 start</button>
-        <button class="pe" onclick="pipeStep('Pe')">Pe finalize</button>
-        <button class="pipe" onclick="pipeNext()">⛭ NEXT</button>
-        <button class="gold" onclick="pipeRun()">▶ RUN</button>
-        <button class="red" onclick="pipeReset()">⟲ RESET</button>
-
-        <div class="pipe-status" id="pipe-status">
-            <div class="pipe-step active"><div class="level">3</div><div class="label">Grund</div></div>
-            <div class="pipe-step"><div class="level">9</div><div class="label">Erweiterung</div></div>
-            <div class="pipe-step"><div class="level">27</div><div class="label">Motor</div></div>
-            <div class="pipe-step"><div class="level">81</div><div class="label">⭐ Vollendung</div></div>
-        </div>
-
-        <div class="metric-grid">
-            <div class="metric p0"><div class="label">P0</div><div class="value" id="p0-count">0</div></div>
-            <div class="metric p1"><div class="label">P1</div><div class="value" id="p1-count">0</div></div>
-            <div class="metric p2"><div class="label">P2</div><div class="value" id="p2-count">0</div></div>
-            <div class="metric p4"><div class="label">P4</div><div class="value" id="p4-count">0</div></div>
-        </div>
-
-        <h2 style="margin-top:10px;">🌀 9 BEWEGUNGEN · MAIN.respo</h2>
-        <button class="green" onclick="move('PUSH')">PUSH</button>
-        <button class="green" onclick="move('PULL')">PULL</button>
-        <button onclick="move('SHIFT')">SHIFT</button>
-        <button onclick="move('FLOW')">FLOW</button>
-        <button class="red" onclick="move('BREAK')">BREAK</button>
-        <button onclick="move('SPIN')">SPIN</button>
-        <button class="gold" onclick="move('RISE')">RISE</button>
-        <button onclick="move('DROP')">DROP</button>
-        <button onclick="move('ROOT')">ROOT</button>
-    </div>
-
-    <!-- ===== PANEL 3: MXU · SICHT · STATUS ===== -->
-    <div class="panel">
-        <h2>📐 SICHT · 3×3 · 9×9 · 81 · 243</h2>
-        <button onclick="view('3x3')">3×3</button>
-        <button onclick="view('9x9')">9×9</button>
-        <button onclick="view('81')">81</button>
-        <button onclick="view('243')">243</button>
-        <div id="view-output" style="margin-top:6px;background:rgba(0,0,0,0.3);border-radius:8px;padding:10px;font-size:11px;color:#88ddbb;">3×3 Sicht · 9 Felder · Klare Führung</div>
-
-        <h2 style="margin-top:10px;">⚡ MXU · STATION 6.0</h2>
-        <button onclick="mxuMode('SYNC')">◈ SYNC</button>
-        <button onclick="mxuMode('OS')">○ OS</button>
-        <button onclick="mxuMode('BOOT')">⏻ BOOT</button>
-        <button onclick="mxuMode('CORE')">◆ CORE</button>
-        <button onclick="mxuMode('META')">✦ META</button>
-        <button class="gold" onclick="mxuToggle()">▶ START</button>
-        <button class="red" onclick="mxuReset()">⟲ RESET</button>
-
-        <h2 style="margin-top:10px;">🔗 KIpi · FIELD · Axiom-0</h2>
-        <button onclick="runKIpi()">🌀 KIpi</button>
-        <button class="respo" onclick="runFIELD()">🌿 FIELD</button>
-        <button class="pipe" onclick="runAxiom0()">📜 Axiom-0</button>
-
-        <div class="status" style="margin-top:8px;">
-            <span>🧠 CEASAR: <span id="agentStatus">bereit</span></span>
-            <span>⚡ MXU: <span id="mxuStatus">⏸</span></span>
-            <span>🌀 PIPE: <span id="pipeLevel">3</span></span>
-        </div>
-    </div>
-
+<div class="panel big"><h2>PROMINENT BESETZT - KAMMERN · CLOUD · TECH - ALLES ERDENKLICHE · ALLES MACHBARE</h2>
+<div class="kammer">
+<div class="k"><b>KAMMER 1</b>BOOT<small>DOOR DOO RESPO OS</small></div>
+<div class="k"><b>KAMMER 2</b>CLOUD<small>NETZ ZUERST · git.ter</small></div>
+<div class="k"><b>KAMMER 3</b>TECH<small>GPU CPU RAM SSD USB</small></div>
+<div class="k"><b>KAMMER 4</b>CLAUDE<small>nanoW&Uuml;RFEL 729</small></div>
+<div class="k"><b>KAMMER 5</b>CEASAR<small>PIPELINE 3-9-27-81</small></div>
+<div class="k"><b>KAMMER 6</b>ZEUGNIS<small>HALT = ZIEL · SEEK</small></div>
 </div>
-
-<div class="footer"><span>⚡</span> CEASAR · 6D NC INDUSTRY · OURL · MXU · PIPELINE-UNIVERSUM · <span>wieimmer4u</span></div>
-
+<div id="out">CEASAR + CLAUDE geladen. Klick BOOT ALL, dann RUN. 1 Klick = 1 Schritt.</div>
+<div class="status"><span>CEASAR: <span id="a">bereit</span></span><span>CLAUDE: <span id="c">bereit</span></span><span>PIPE: <span id="p">3</span></span><span>W&Uuml;RFEL: <span id="w">0 / 729</span></span></div>
 </div>
-
+<div class="panel"><h2>CEASAR BOOT - boot()</h2>
+<button onclick="boot1('DOOR')">DOOR</button><button onclick="boot1('DOO')">DOO</button><button onclick="boot1('RESPO')">RESPO</button><button onclick="boot1('OS')">OS</button><button onclick="boot1('NC.engine')">NC.engine</button><button onclick="boot1('243')">243</button><button onclick="boot1('SCORE')">SCORE</button><button onclick="boot1('WETTE')">WETTE</button><button onclick="boot1('SLIDE')">SLIDE</button><button onclick="boot1('AXIOM')">AXIOM</button><br>
+<button class="gold" onclick="bootAll()">BOOT ALL</button><button class="red" onclick="resetAll()">RESET</button>
+<p style="font-size:10px;color:#888">boot(): RESPO.log BOOT START - NC_engine.disk/video - WETTE.verify(OS.kernel) - DOO.readSector - SLIDE.relocate(OS.entry 0x1000) - SCORE.trace Kernel loaded - DOOR.action - OS.handoff - RESPO.ok BOOT COMPLETE</p>
+</div>
+<div class="panel"><h2>PIPELINE 3-9-27-81 + 9 BEWEGUNGEN</h2>
+<button onclick="pipe('P0')">P0 wake</button><button onclick="pipe('P1')">P1 melt</button><button onclick="pipe('P2')">P2 merge</button><button onclick="pipe('P4')">P4 start</button><button onclick="pipe('Pe')">Pe finalize</button><button class="gold" onclick="pipeRun()">RUN</button><button onclick="pipeNext()">NEXT</button>
+<div class="metric"><div class="m"><div>P0</div><div id="c0">0</div></div><div class="m"><div>P1</div><div id="c1">0</div></div><div class="m"><div>P2</div><div id="c2">0</div></div><div class="m"><div>P4</div><div id="c4">0</div></div></div>
+<br><button onclick="mv('PUSH')">PUSH</button><button onclick="mv('PULL')">PULL</button><button onclick="mv('SHIFT')">SHIFT</button><button onclick="mv('FLOW')">FLOW</button><button class="red" onclick="mv('BREAK')">BREAK</button><button onclick="mv('SPIN')">SPIN</button><button class="gold" onclick="mv('RISE')">RISE</button><button onclick="mv('DROP')">DROP</button><button onclick="mv('ROOT')">ROOT</button>
+</div>
+<div class="panel"><h2>CLAUDE - nanoW&Uuml;RFEL 729</h2>
+<button onclick="claudeW()">nanoW&Uuml;RFEL bauen</button><button onclick="claudeGPU()">GPU pr&uuml;fen</button><button onclick="claudeCTRL()">CTRL / CTRL.LER</button>
+<p style="font-size:10px;color:#888">Jede Achse x y z q d f a hat 729 Positionen. X = (p+&frac12;)/729. GPU-Bild 729&times;7, jede Zelle bis 256-mal mit leicht verschobenem X gepr&uuml;ft. Soll 248.688 / Sek. Violett = Rundung, Gr&uuml;n = Fixpunkt Spalte 301, Gelb = 0,777 Spalte 566, Rot = &uuml;ber Toleranz.</p>
+<div class="wuerfel" id="wu"></div>
+</div>
+<div class="panel"><h2>SICHT 3&times;3 · 9&times;9 · 81 · 243</h2>
+<button onclick="view('3x3')">3&times;3</button><button onclick="view('9x9')">9&times;9</button><button onclick="view('81')">81</button><button onclick="view('243')">243</button>
+<div id="vout" style="font-size:11px;color:#8db;margin-top:8px">3&times;3 Sicht - 9 Felder - Klare F&uuml;hrung</div>
+<h2 style="margin-top:10px">MXU · KIpi · FIELD · Axiom-0</h2>
+<button onclick="mxu('SYNC')">SYNC</button><button onclick="mxu('OS')">OS</button><button onclick="mxu('BOOT')">BOOT</button><button onclick="mxu('CORE')">CORE</button><button onclick="mxu('META')">META</button><br>
+<button onclick="kipi()">KIpi</button><button onclick="field()">FIELD</button><button onclick="axiom()">Axiom-0</button>
+</div>
+<div class="panel"><h2>LICENSE - FINAL - NICHT ANFASSEN</h2>
+<p style="font-size:10px;line-height:1.6;color:#ccc">Bezug = BOOT.geo<br>NC &middot; iki1uc &middot; Eye Brain Open<br>Copyright (c) 2026 iki1uc - Alle Rechte vorbehalten.<br>Propriet&auml;r. Nur Autor darf verwenden, verbreiten, erweitern.<br>Externe Nutzung nur mit expliziter Business-Lizenz.<br>SAM f&uuml;hrt &middot; DEEP macht &middot; PC befiehlt &middot; PQ erinnert<br>Discord: wieimmer server &amp; partner &middot; offen<br>Team: open<br>HALT = ZIEL &middot; SEEK liest, ordnet, h&auml;ngt an &middot; L&ouml;scht nie</p>
+</div>
+</div>
+<div class="foot"><b>CEASAR + CLAUDE</b> - OURL - MXU - PIPELINE-UNIVERSUM - wieimmer server &amp; partner - boot.py am Ende neu</div>
 <script>
-// ============================================================
-// 1. CEASAR · 6D NC INDUSTRY BOOT
-// ============================================================
-const ceasarState = {
-    modules: {},
-    booted: false
-};
-
-function ceasarBoot(module) {
-    const status = document.querySelector(`.ceasar-item:nth-child(2) .status`);
-    const status3 = document.querySelector(`.ceasar-item:nth-child(3) .status`);
-
-    ceasarState.modules[module] = { status: 'aktiv', time: Date.now() };
-
-    let msg = `⚡ CEASAR: ${module} gebootet`;
-    if (module === 'RESPO') msg += ' · 3-9-27-81 Matrix';
-    if (module === 'NC.engine') msg += ' · 243 Neuronen';
-    if (module === 'AXIOM') {
-        msg += ' · System ist treu';
-        document.querySelector('.ceasar-item').classList.add('active');
-        document.querySelector('.ceasar-item .status').textContent = '● aktiv';
-    }
-
-    if (module === 'OS') status.textContent = '✅';
-    if (module === 'NC.engine') status3.textContent = '✅';
-
-    document.getElementById('output').textContent = msg;
-    document.getElementById('agentStatus').textContent = module;
-}
-
-function ceasarBootAll() {
-    const modules = ['DOOR', 'DOO', 'RESPO', 'OS', 'NC.engine', '243', 'SCORE', 'WETTE', 'SLIDE', 'AXIOM'];
-    modules.forEach((m, i) => {
-        setTimeout(() => ceasarBoot(m), i * 300);
-    });
-    document.getElementById('output').textContent = '⚡ CEASAR: BOOT ALL gestartet · 10 Module';
-    ceasarState.booted = true;
-}
-
-function ceasarReset() {
-    ceasarState.modules = {};
-    ceasarState.booted = false;
-    document.querySelectorAll('.ceasar-item .status').forEach(el => el.textContent = '⏳');
-    document.querySelector('.ceasar-item').classList.remove('active');
-    document.querySelector('.ceasar-item .status').textContent = '● bereit';
-    document.getElementById('output').textContent = '⟲ CEASAR: zurückgesetzt';
-    document.getElementById('agentStatus').textContent = 'bereit';
-}
-
-// ============================================================
-// 2. PIPELINE9 · 3 → 9 → 27 → 81
-// ============================================================
-const pipeState = {
-    level: 3,
-    counts: { P0: 0, P1: 0, P2: 0, P4: 0, Pe: 0 },
-    steps: []
-};
-
-function logPipe(msg) {
-    document.getElementById('output').textContent = msg;
-}
-
-function updatePipeUI() {
-    document.getElementById('p0-count').textContent = pipeState.counts.P0;
-    document.getElementById('p1-count').textContent = pipeState.counts.P1;
-    document.getElementById('p2-count').textContent = pipeState.counts.P2;
-    document.getElementById('p4-count').textContent = pipeState.counts.P4;
-    document.getElementById('pipeLevel').textContent = pipeState.level;
-
-    const levels = [3, 9, 27, 81];
-    const steps = document.querySelectorAll('.pipe-step');
-    steps.forEach((step, i) => {
-        step.classList.toggle('active', pipeState.level >= levels[i]);
-    });
-}
-
-function pipeStep(name) {
-    pipeState.counts[name] = (pipeState.counts[name] || 0) + 1;
-    pipeState.steps.push({ name, level: pipeState.level, time: Date.now() });
-    logPipe(`⚡ ${name} · Level ${pipeState.level} · #${pipeState.counts[name]}`);
-    updatePipeUI();
-}
-
-function pipeNext() {
-    const levels = [3, 9, 27, 81];
-    const idx = levels.indexOf(pipeState.level);
-    pipeState.level = levels[(idx + 1) % levels.length];
-    logPipe(`⛭ PIPELINE → Level ${pipeState.level}`);
-    updatePipeUI();
-}
-
-function pipeRun() {
-    pipeStep('P0');
-    setTimeout(() => pipeStep('P1'), 300);
-    setTimeout(() => pipeStep('P2'), 600);
-    setTimeout(() => pipeStep('P4'), 900);
-    setTimeout(() => pipeStep('Pe'), 1200);
-    logPipe('⛭ PIPELINE RUN · 3→9→27→81');
-}
-
-function pipeReset() {
-    pipeState.level = 3;
-    pipeState.counts = { P0: 0, P1: 0, P2: 0, P4: 0, Pe: 0 };
-    pipeState.steps = [];
-    logPipe('⟲ PIPELINE zurückgesetzt');
-    updatePipeUI();
-}
-
-// ============================================================
-// 3. 9 BEWEGUNGEN
-// ============================================================
-const MOVES = {
-    PUSH: 'FORWARD · ACTIVE · OK · AIR · 1',
-    PULL: 'BACKWARD · ACTIVE · ROOT · AIV · 0',
-    SHIFT: 'SIDE · ACTIVE · ECHO · AIR · 2',
-    FLOW: 'STREAM · ACTIVE · FLOW · AIR · 3',
-    BREAK: 'STOP · HALT · BREAK · AIV · 0',
-    SPIN: 'ROTATION · ACTIVE · VOID · AIV · 4',
-    RISE: 'UP · ACTIVE · OK · AIR · 4',
-    DROP: 'DOWN · ACTIVE · NOK · AIV · 1',
-    ROOT: 'ORIGIN · STABLE · ROOT · AIR · 0'
-};
-
-function move(name) {
-    const m = MOVES[name];
-    document.getElementById('output').textContent =
-        `🌀 ${name}\nRichtung: ${m.split('·')[0]}\nStatus: ${m.split('·')[1]}\nRESPO: ${m.split('·')[2]}\nAchse: ${m.split('·')[3]}\nPipeline: ${m.split('·')[4]}`;
-}
-
-// ============================================================
-// 4. KIpi · FIELD · Axiom-0
-// ============================================================
-function runKIpi() {
-    document.getElementById('output').textContent =
-        '🌀 KIpi.FUSION\nUrsache → Wirkung → Ergebnis\n◉ → 3 → ◎ → ◆ → △ → ▣ → 81 → 756 → 27 → 3 → ↺';
-}
-
-function runFIELD() {
-    document.getElementById('output').textContent =
-        '🌿 FIELD · C81-ECO-Feld\nStatus: aktiv\nECO: Level 81 · Stabilität: hoch\nInfluence: NC-RESPO · Strength: 76%';
-}
-
-function runAxiom0() {
-    document.getElementById('output').textContent =
-        '📜 Axiom-0 · Admin-0\nXI-NC3×3.room\nPrefetch: aktiv\nRESPO-Zugang: legal\nKorridor: offen';
-}
-
-// ============================================================
-// 5. SICHT
-// ============================================================
-const VIEWS = {
-    '3x3': '3×3 Sicht · 9 Felder · Klare Führung · Einfache Übersicht',
-    '9x9': '9×9 Sicht · 81 Felder · Mittlere Sicht · Für komplexe Anfragen',
-    '81': '81er Vollsicht · Alle 81 Felder sichtbar · Buch / Weg-Buch · Option pro Feld',
-    '243': '243er Tiefsicht · Tiefste Optionen · Nur wenn absolut notwendig'
-};
-
-function view(name) {
-    document.getElementById('view-output').textContent = VIEWS[name] || 'Unbekannte Sicht';
-}
-
-// ============================================================
-// 6. MXU
-// ============================================================
-let mxuRunning = false;
-
-function mxuMode(mode) {
-    document.getElementById('mxuStatus').textContent = mode;
-    document.getElementById('agentStatus').textContent = mode;
-}
-
-function mxuToggle() {
-    mxuRunning = !mxuRunning;
-    document.querySelector('.panel:last-child .gold').textContent = mxuRunning ? '⏸ STOP' : '▶ START';
-    document.getElementById('mxuStatus').textContent = mxuRunning ? '▶ läuft' : '⏸ gestoppt';
-}
-
-function mxuReset() {
-    mxuRunning = false;
-    document.querySelector('.panel:last-child .gold').textContent = '▶ START';
-    document.getElementById('mxuStatus').textContent = '⏸ reset';
-    mxuMode('SYNC');
-}
-
-// ============================================================
-// 7. TASTATUR
-// ============================================================
-const keys = {
-    '1': () => ceasarBoot('DOOR'), '2': () => ceasarBoot('DOO'),
-    '3': () => ceasarBoot('RESPO'), '4': () => ceasarBoot('OS'),
-    '5': () => ceasarBoot('NC.engine'), '6': () => ceasarBoot('243'),
-    '7': () => ceasarBoot('SCORE'), '8': () => ceasarBoot('WETTE'),
-    '9': () => ceasarBoot('SLIDE'), '0': () => ceasarBoot('AXIOM'),
-    '-': ceasarBootAll, '=': ceasarReset,
-    'q': () => pipeStep('P0'), 'w': () => pipeStep('P1'),
-    'e': () => pipeStep('P2'), 'r': () => pipeStep('P4'),
-    't': () => pipeStep('Pe'), 'y': pipeNext, 'u': pipeRun,
-    'p': () => move('PUSH'), 'l': () => move('PULL'),
-    'k': () => move('SHIFT'), 'j': () => move('FLOW'),
-    'h': () => move('BREAK'), 'g': () => move('RISE'),
-    'f': () => move('DROP'), 'd': () => move('ROOT'),
-    'i': runKIpi, 'o': runFIELD, 'a': runAxiom0,
-    'z': () => view('3x3'), 'x': () => view('9x9'),
-    'c': () => view('81'), 'v': () => view('243'),
-    's': () => mxuMode('SYNC'), 'm': () => mxuMode('OS'),
-    'n': () => mxuMode('BOOT'), 'b': () => mxuMode('CORE'),
-    'v': () => mxuMode('META'), ' ': (e) => { e.preventDefault(); mxuToggle(); }
-};
-
-document.addEventListener('keydown', (e) => {
-    const fn = keys[e.key];
-    if (fn) fn(e);
-});
-
-// ============================================================
-// 8. INIT
-// ============================================================
-updatePipeUI();
-document.getElementById('output').textContent =
-    '⚡ CEASAR · 6D NC INDUSTRY · PIPELINE-UNIVERSUM · geladen\n' +
-    '⌨️  1-9=CEASAR Module  0=AXIOM  -=BOOT ALL  ==RESET\n' +
-    '    q=P0 w=P1 e=P2 r=P4 t=Pe y=NEXT u=RUN\n' +
-    '    p=PUSH l=PULL k=SHIFT j=FLOW h=BREAK g=RISE f=DROP d=ROOT\n' +
-    '    i=KIpi o=FIELD a=Axiom-0  z=3×3 x=9×9 c=81 v=243\n' +
-    '    s=SYNC m=OS n=BOOT b=CORE v=META space=MXU';
-console.log('⚡ CEASAR · 6D NC INDUSTRY · PIPELINE-UNIVERSUM');
-console.log('⌨️  1-9=CEASAR Module  0=AXIOM  -=BOOT ALL  ==RESET');
-console.log('    q=P0 w=P1 e=P2 r=P4 t=Pe y=NEXT u=RUN');
-console.log('    p=PUSH l=PULL k=SHIFT j=FLOW h=BREAK g=RISE f=DROP d=ROOT');
-console.log('    i=KIpi o=FIELD a=Axiom-0  z=3×3 x=9×9 c=81 v=243');
-console.log('    s=SYNC m=OS n=BOOT b=CORE v=META space=MXU');
-</script>
-
-</body>
-</html>
+let counts={P0:0,P1:0,P2:0,P4:0,Pe:0},level=3,wcount=0;
+function out(t){document.getElementById('out').textContent=t}
+function boot1(m){document.getElementById('a').textContent=m;out('CEASAR: '+m+' gebootet - Bezug BOOT.geo - 0,0,0 - N')}
+function bootAll(){['DOOR','DOO','RESPO','OS','NC.engine','243','SCORE','WETTE','SLIDE','AXIOM'].forEach((m,i)=>setTimeout(()=>boot1(m),i*250));out('CEASAR BOOT ALL - 10 Module - boot() laeuft')}
+function resetAll(){counts={P0:0,P1:0,P2:0,P4:0,Pe:0};level=3;document.getElementById('a').textContent='bereit';out('RESET - Zeuge bleibt - nichts geloescht')}
+function pipe(n){counts[n]++;document.getElementById('c'+n.slice(1)).textContent=counts[n];out('PIPELINE '+n+' - Level '+level+' - #'+counts[n])}
+function pipeNext(){level=[3,9,27,81][([3,9,27,81].indexOf(level)+1)%4];document.getElementById('p').textContent=level;out('PIPELINE -> Level '+level)}
+function pipeRun(){['P0','P1','P2','P4','Pe'].forEach((n,i)=>setTimeout(()=>pipe(n),i*250));out('PIPELINE RUN 3-9-27-81')}
+const MOV={PUSH:'FORWARD - ACTIVE - OK - AIR - 1',PULL:'BACKWARD - ACTIVE - ROOT - AIV - 0',SHIFT:'SIDE - ACTIVE - ECHO - AIR - 2',FLOW:'STREAM - ACTIVE - FLOW - AIR - 3',BREAK:'STOP - HALT - BREAK - AIV - 0',SPIN:'ROTATION - ACTIVE - VOID - AIV - 4',RISE:'UP - ACTIVE - OK - AIR - 4',DROP:'DOWN - ACTIVE - NOK - AIV - 1',ROOT:'ORIGIN - STABLE - ROOT - AIR - 0'};
+function mv(n){out(n+' - '+MOV[n])}
+function view(n){document.getElementById('vout').textContent={ '3x3':'3x3 - 9 Felder - Klare Fuehrung','9x9':'9x9 - 81 Felder - Mittlere Sicht','81':'81 - Alle Felder sichtbar - Buch / Weg-Buch','243':'243 - Tiefste Optionen - nur wenn absolut notwendig'}[n]}
+function mxu(m){out('MXU: '+m)}
+function kipi(){out('KIpi.FUSION - Ursache -> Wirkung -> Ergebnis - O -> 3 -> O -> <> -> /\u25b3 -> 81 -> 756 -> 27 -> 3')}
+function field(){out('FIELD - C81-ECO-Feld - aktiv - Level 81 - Stabil hoch - NC-RESPO - 76%')}
+function axiom(){out('Axiom-0 - Admin-0 - XI-NC3x3.room - Prefetch aktiv - RESPO-Zugang legal - Korridor offen')}
+function claudeW(){let h='';for(let i=0;i<81;i++)h+='<div class="w" onclick="this.classList.toggle(\'on\');wcount=document.querySelectorAll(\'.w.on\').length;document.getElementById(\'w\').textContent=wcount+\' / 729\'">W'+(i+1)+'</div>';document.getElementById('wu').innerHTML=h;document.getElementById('c').textContent='nanoWUERFEL';out('CLAUDE nanoWUERFEL: 81 von 729 Zellen gezeigt - jede Zelle = 1 nanoWUERFEL - klick = 1 Schritt - CTRL / CTRL.LER steuern')}
+function claudeGPU(){out('GPU: Bild 729x7 - jede Zelle bis 256-mal mit verschobenem X geprueft - Soll 248.688 / Sek - Violett=Rundung, Gruen=Fixpunkt 301, Gelb=0,777 bei 566, Rot=ueber Toleranz')}
+function claudeCTRL(){out('CTRL: 1 Klick waehlt 1 Zelle. <-/-> und 1/i bewegen, H = Home (min p,40). Konsole: go q 300, x r 7, perm, reps, fix, eich, help. ASCII Q1-Q4, AH/HA/AH/HA, 4D aufklappbar unten.')}
+</script></body></html>
